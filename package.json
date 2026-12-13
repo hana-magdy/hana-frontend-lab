@@ -4,8 +4,8 @@
   "packageManager": "pnpm@12.29.0",
   "type": "module",
   "scripts": {
-    "dev:store": "pnpm --filter @hana/storefront dev",
-    "dev:dash": "pnpm --filter @hana/dashboard dev",
+    "storybook": "pnpm --filter @hana/ui storybook",
+    "build:storybook": "pnpm --filter @hana/ui build-storybook",
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck"
   },
