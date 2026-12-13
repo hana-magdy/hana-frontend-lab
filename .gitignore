@@ -8,7 +8,9 @@ build/
 .turbo/
 storybook-static/
 
-
+# Logs
+*.log
+debug-storybook.log
 
 # Environment variables
 .env
