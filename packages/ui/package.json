@@ -12,6 +12,10 @@
     "build-storybook": "storybook build",
     "typecheck": "tsc --noEmit"
   },
+    "dependencies": {
+    "clsx": "catalog:",
+    "tailwind-merge": "catalog:"
+  },
   "peerDependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
