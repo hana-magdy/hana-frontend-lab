@@ -1,7 +1,7 @@
 import { cn } from "../../../utils/cn";
 
-type variant = 'primary' | 'secondary' | 'success' | 'warning' | 'error';
-type size = 'small' | 'medium' | 'large';
+export type variant = 'primary' | 'secondary' | 'success' | 'warning' | 'error';
+export type size = 'small' | 'medium' | 'large';
 
 const variantClasses: Record<variant, string> = {
   primary: 'bg-indigo-50 text-indigo-700 border border-indigo-200',
@@ -12,16 +12,16 @@ const variantClasses: Record<variant, string> = {
 };
 
 const sizeClasses: Record<size, string> = {
-  small: 'text-xs',
-  medium: 'text-sm',
-  large: 'text-base'
+  small: 'text-xs px-1.5 py-0.5',
+  medium: 'text-sm px-2 py-0.5',
+  large: 'text-base px-2.5 py-1'
 };
 
 export function Badge({ children , variant , size}: { children: React.ReactNode; variant: variant; size: size }) {
 
-
   return (
     <span className={cn(
+      'rounded-full font-normal',
       variantClasses[variant],
       sizeClasses[size]
     )}>
