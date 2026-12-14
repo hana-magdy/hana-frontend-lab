@@ -21,7 +21,7 @@ export function Badge({ children , variant , size}: { children: React.ReactNode;
 
   return (
     <span className={cn(
-      'rounded-full font-normal',
+      'rounded-full font-normal text-justify',
       variantClasses[variant],
       sizeClasses[size]
     )}>

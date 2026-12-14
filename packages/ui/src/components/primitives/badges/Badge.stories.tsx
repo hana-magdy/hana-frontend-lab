@@ -1,19 +1,21 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Badge, size, variant  } from '.';
+import { Badge, type size, type variant } from './index';
 
-const meta: Meta<typeof Badge
-> = {
+const meta: Meta<typeof Badge> = {
   title: 'Primitives/Badge',
   component: Badge,
   tags: ['autodocs'],
   argTypes: {
     variant: {
       control: 'select',
-      options: ['neutral', 'error', 'warning', 'success', 'brand'],
+      options: ['primary', 'secondary', 'success', 'warning', 'error'],
     },
     size: {
       control: 'select',
-      options: ['sm', 'md', 'lg'],
+      options: ['small', 'medium', 'large'],
+    },
+    children: {
+      control: 'text',
     },
   },
 };
@@ -21,18 +23,30 @@ const meta: Meta<typeof Badge
 export default meta;
 type Story = StoryObj<typeof Badge>;
 
+/** Single badge wired to Storybook's live Controls panel */
+export const Interactive: Story = {
+  args: {
+    variant: 'primary',
+    size: 'medium',
+    children: 'Label',
+  },
+};
 
-const variants: variant[] = ['secondary', 'error', 'warning', 'success', 'primary'];
+const variants: variant[] = ['primary', 'secondary', 'success', 'warning', 'error'];
 const sizes: size[] = ['small', 'medium', 'large'];
 
+/** Full 5×3 showcase matrix (Controls disabled since all variants are shown at once) */
 export const AllVariantsAndSizes: Story = {
+  parameters: {
+    controls: { disable: true },
+  },
   render: () => (
     <div className="flex flex-col gap-4">
-      {variants.map((variant) => (
-        <div key={variant} className="flex items-center gap-4">
-          <span className="w-20 text-sm capitalize text-neutral-600">{variant}</span>
-          {sizes.map((size) => (
-            <Badge key={size} variant={variant} size={size}>
+      {variants.map((v) => (
+        <div key={v} className="flex items-center gap-4">
+          <span className="w-20 text-sm capitalize text-neutral-600">{v}</span>
+          {sizes.map((s) => (
+            <Badge key={s} variant={v} size={s}>
               Label
             </Badge>
           ))}
