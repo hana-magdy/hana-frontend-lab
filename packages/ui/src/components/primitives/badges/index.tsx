@@ -1,31 +1,37 @@
+import { size, variant } from "../../../types";
 import { cn } from "../../../utils/cn";
 
-export type variant = 'primary' | 'secondary' | 'success' | 'warning' | 'error';
-export type size = 'small' | 'medium' | 'large';
-
 const variantClasses: Record<variant, string> = {
-  primary: 'bg-indigo-50 text-indigo-700 border border-indigo-200',
-  secondary: 'bg-gray-50 text-gray-600 border border-gray-200',
-  success: 'bg-green-50 text-green-700 border border-green-200',
-  warning: 'bg-amber-50 text-amber-700 border border-amber-200',
-  error: 'bg-red-50 text-red-700 border border-red-200'
+  primary: "bg-primary-50 text-primary-700 border border-primary-200",
+  secondary: "bg-secondary-50 text-secondary-700 border border-secondary-200",
+  success: "bg-success-50 text-success-700 border border-success-200",
+  warning: "bg-warning-50 text-warning-700 border border-warning-200",
+  error: "bg-error-50 text-error-700 border border-error-200",
 };
 
 const sizeClasses: Record<size, string> = {
-  small: 'text-xs px-1.5 py-0.5',
-  medium: 'text-sm px-2 py-0.5',
-  large: 'text-base px-2.5 py-1'
+  small: "text-xs px-1.5 py-0.5",
+  medium: "text-sm px-2 py-0.5",
+  large: "text-base px-2.5 py-1",
 };
 
-export function Badge({ children , variant , size}: { children: React.ReactNode; variant: variant; size: size }) {
-
+export function Badge({
+  children,
+  variant,
+  size,
+}: {
+  children: React.ReactNode;
+  variant: variant;
+  size: size;
+}) {
   return (
-    <span className={cn(
-      'rounded-full font-normal text-justify',
-      variantClasses[variant],
-      sizeClasses[size]
-    )}>
-
+    <span
+      className={cn(
+        "rounded-full font-normal text-justify",
+        variantClasses[variant],
+        sizeClasses[size],
+      )}
+    >
       {children}
     </span>
   );
