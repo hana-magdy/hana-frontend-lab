@@ -19,19 +19,23 @@ A production-minded frontend architecture monorepo housing a shared, accessible 
 ```text
 hana-frontend-lab/
 ├── packages/
-│   └── ui/                    # @hana/ui — Shared React & TypeScript UI library
-│       ├── .storybook/        # Storybook 11 + Vite + addon-a11y configuration
+│   └── ui/
+│       ├── .storybook/
 │       └── src/
-│           ├── Badge.tsx      # Status & category badge primitive
-│           ├── Badge.stories.tsx
-│           ├── Button.tsx     # Accessible button primitive with icon slots & icon-only guard
-│           ├── Button.stories.tsx
-│           ├── styles.css     # Tailwind CSS v4 + overridable semantic theme tokens
-│           ├── types.ts       # Shared variant & size definitions
-│           └── index.ts       # Public barrel exports
-├── apps/                      # Consumer applications (in progress)
-├── pnpm-workspace.yaml        # Workspace & dependency build configuration
-└── package.json               # Root orchestration scripts
+│           ├── components/primitives/
+│           │   ├── Badge/
+│           │   │   ├── Badge.stories.tsx
+│           │   │   └── index.tsx
+│           │   └── Button/
+│           │       ├── Button.stories.tsx
+│           │       └── index.tsx
+│           ├── utils/cn.ts
+│           ├── index.ts
+│           ├── styles.css
+│           └── types.ts
+├── apps/
+├── pnpm-workspace.yaml
+└── package.json
 ```
 
 ### Why This Architecture
