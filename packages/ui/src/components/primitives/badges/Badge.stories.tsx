@@ -1,21 +1,21 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Badge, type size, type variant } from './index';
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Badge } from "./index";
+import { size, variant } from "../../../types";
 
 const meta: Meta<typeof Badge> = {
-  title: 'Primitives/Badge',
+  title: "Primitives/Badge",
   component: Badge,
-  tags: ['autodocs'],
   argTypes: {
     variant: {
-      control: 'select',
-      options: ['primary', 'secondary', 'success', 'warning', 'error'],
+      control: "select",
+      options: ["primary", "secondary", "success", "warning", "error"],
     },
     size: {
-      control: 'select',
-      options: ['small', 'medium', 'large'],
+      control: "select",
+      options: ["small", "medium", "large"],
     },
     children: {
-      control: 'text',
+      control: "text",
     },
   },
 };
@@ -26,14 +26,20 @@ type Story = StoryObj<typeof Badge>;
 /** Single badge wired to Storybook's live Controls panel */
 export const Interactive: Story = {
   args: {
-    variant: 'primary',
-    size: 'medium',
-    children: 'Label',
+    variant: "primary",
+    size: "medium",
+    children: "Label",
   },
 };
 
-const variants: variant[] = ['primary', 'secondary', 'success', 'warning', 'error'];
-const sizes: size[] = ['small', 'medium', 'large'];
+const variants: variant[] = [
+  "primary",
+  "secondary",
+  "success",
+  "warning",
+  "error",
+];
+const sizes: size[] = ["small", "medium", "large"];
 
 /** Full 5×3 showcase matrix (Controls disabled since all variants are shown at once) */
 export const AllVariantsAndSizes: Story = {
