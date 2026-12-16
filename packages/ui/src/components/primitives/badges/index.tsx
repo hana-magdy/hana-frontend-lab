@@ -1,5 +1,11 @@
-import { size, variant } from "../../../types";
+import type { HTMLAttributes } from "react";
 import { cn } from "../../../utils/cn";
+import { size, variant } from "../../../types";
+
+export type BadgeProps = Omit<HTMLAttributes<HTMLSpanElement>, "className"> & {
+  variant?: variant;
+  size?: size;
+};
 
 const variantClasses: Record<variant, string> = {
   primary: "bg-primary-50 text-primary-700 border border-primary-200",
@@ -17,20 +23,18 @@ const sizeClasses: Record<size, string> = {
 
 export function Badge({
   children,
-  variant,
-  size,
-}: {
-  children: React.ReactNode;
-  variant: variant;
-  size: size;
-}) {
+  variant = "secondary",
+  size = "medium",
+  ...props
+}: BadgeProps) {
   return (
     <span
       className={cn(
-        "rounded-full font-normal text-justify",
+        "inline-flex items-center rounded-full font-normal",
         variantClasses[variant],
         sizeClasses[size],
       )}
+      {...props}
     >
       {children}
     </span>
