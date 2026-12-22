@@ -2,10 +2,13 @@ import type { HTMLAttributes } from "react";
 import { cn } from "../../../utils/cn";
 import { size, variant } from "../../../types";
 
-export type BadgeProps = Omit<HTMLAttributes<HTMLSpanElement>, "className"> & {
+export interface BadgeProps extends Omit<
+  HTMLAttributes<HTMLSpanElement>,
+  "className"
+> {
   variant?: variant;
   size?: size;
-};
+}
 
 const variantClasses: Record<variant, string> = {
   primary: "bg-primary-50 text-primary-700 border border-primary-200",
