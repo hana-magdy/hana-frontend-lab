@@ -1,4 +1,9 @@
+import { useEffect, useState } from "react";
+import { Button } from "../../..";
+import { MenuIcon } from "../../../icons";
 import { cn } from "../../../utils/cn";
+import { Drawer } from "../../primitives/Drawer";
+import { useBreakpoint } from "../../../hooks/useBreakpoint";
 
 export type NavBarVariant = "transparent" | "surface" | "secondary" | "primary";
 
@@ -34,6 +39,15 @@ export const Navbar = ({
   navLinks,
   actions,
 }: NavBarProps) => {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { isLarge } = useBreakpoint();
+
+  useEffect(() => {
+    if (isLarge && isMobileMenuOpen) {
+      setIsMobileMenuOpen(false);
+    }
+  }, [isLarge, isMobileMenuOpen]);
+
   return (
     <header
       className={cn(
@@ -43,7 +57,10 @@ export const Navbar = ({
     >
       {logo && <div className="flex items-center">{logo}</div>}
       {navLinks && navLinks.length > 0 && (
-        <nav aria-label="Main navigation" className="flex items-center gap-6">
+        <nav
+          aria-label="Main navigation"
+          className="hidden lg:flex lg:items-center lg:gap-6"
+        >
           {navLinks.map((link) => (
             <a
               aria-current={link.active ? "page" : undefined}
@@ -65,7 +82,57 @@ export const Navbar = ({
           ))}
         </nav>
       )}
-      {actions && <div className="flex space-x-2">{actions}</div>}
+      {actions && <div className="hidden lg:flex lg:space-x-2">{actions}</div>}
+
+      <div className="lg:hidden">
+        <Button
+          variant="tertiary"
+          size="medium"
+          iconOnly
+          icon={<MenuIcon />}
+          aria-label="Open mobile menu"
+          aria-expanded={isMobileMenuOpen}
+          onClick={() => setIsMobileMenuOpen(true)}
+        />
+      </div>
+
+      <Drawer
+        isOpen={isMobileMenuOpen}
+        onClose={() => setIsMobileMenuOpen(false)}
+        aria-label="Mobile navigation"
+        side="left"
+        header={logo}
+        footer={actions}
+      >
+        {navLinks && navLinks.length > 0 && (
+          <nav
+            aria-label="Mobile navigation links"
+            className="flex flex-col gap-2"
+          >
+            {navLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                aria-current={link.active ? "page" : undefined}
+                onClick={() => setIsMobileMenuOpen(false)}
+                className={cn(
+                  "inline-flex items-center gap-2 rounded-sm px-3 py-2 text-sm transition-colors outline-none focus-visible:ring-4 focus-visible:ring-primary-500/20",
+                  link.active
+                    ? "bg-neutral-50 font-semibold text-neutral-900"
+                    : "font-medium text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900",
+                )}
+              >
+                {link.icon && (
+                  <span aria-hidden="true" className="inline-flex shrink-0">
+                    {link.icon}
+                  </span>
+                )}
+                {link.name}
+              </a>
+            ))}
+          </nav>
+        )}
+      </Drawer>
     </header>
   );
 };
