@@ -2,7 +2,7 @@ import { cn } from "../../../utils/cn";
 
 export type NavBarVariant = "transparent" | "surface" | "secondary" | "primary";
 
-type NavBarProps = {
+interface NavBarProps {
   variant?: NavBarVariant;
   logo?: React.ReactNode;
   navLinks?: {
@@ -12,7 +12,7 @@ type NavBarProps = {
     active?: boolean;
   }[];
   actions?: React.ReactNode;
-};
+}
 
 const navBarVariantClasses: Record<NavBarVariant, string> = {
   transparent: "bg-transparent",

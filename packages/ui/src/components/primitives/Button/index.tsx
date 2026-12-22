@@ -11,10 +11,10 @@ export type ButtonVariant =
 
 export type ButtonSize = "medium" | "large" | "extra-large" | "2-extra-large";
 
-type NativeButtonProps = Omit<
+interface NativeButtonProps extends Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
   "className" | "children"
->;
+> {}
 
 interface BaseButtonProps extends NativeButtonProps {
   /** Visual hierarchy from the GreatFrontEnd Button spec */
