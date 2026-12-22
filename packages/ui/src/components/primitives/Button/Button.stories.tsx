@@ -1,23 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button, type ButtonSize, type ButtonVariant } from "./index";
-
-function StarIcon({ className = "size-5" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 20 20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.67"
-      className={className}
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M10 2.5l2.318 4.696 5.182.754-3.75 3.654.885 5.161L10 14.327l-4.635 2.438.885-5.161-3.75-3.654 5.182-.754L10 2.5z"
-      />
-    </svg>
-  );
-}
+import { StarIcon } from "../../../icons";
 
 type IconMode = "none" | "left" | "right" | "both" | "icon-only";
 
