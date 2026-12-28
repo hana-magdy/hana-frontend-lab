@@ -20,7 +20,7 @@ interface NavBarProps {
 }
 
 const navBarVariantClasses: Record<NavBarVariant, string> = {
-  transparent: "bg-transparent",
+  transparent: "bg-white/80 backdrop-blur-md",
   surface: "bg-white border-b border-neutral-200",
   secondary: "bg-secondary-50 border-b border-secondary-200",
   primary: "bg-primary-50 border-b border-primary-200",
