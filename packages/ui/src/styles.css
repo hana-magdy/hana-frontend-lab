@@ -37,6 +37,8 @@
   --color-error-500: var(--color-red-500);
   --color-error-600: var(--color-red-600);
   --color-error-700: var(--color-red-700);
+
+  --radius-input: var(--radius-sm);
 }
 
 @layer base {
