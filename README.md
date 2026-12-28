@@ -23,14 +23,14 @@ hana-frontend-lab/
 │       ├── .storybook/
 │       └── src/
 │           ├── components/
+│           │   ├── forms/
+│           │   │   └── TextInput
 │           │   ├── layout/
 │           │   │   └── Navbar
 │           │   └── primitives/
-│           │   |   ├── Badge
-│           │   |   ├── Button
-│           │   |   └── Drawer
-│           │   ├── forms/
-│           │   │   └── TextInput
+│           │       ├── Badge
+│           │       ├── Button
+│           │       └── Drawer
 │           ├── hooks/
 │           │   └── useBreakpoint.ts
 │           ├── icons/
@@ -60,7 +60,7 @@ hana-frontend-lab/
 | **Button**    | `primary`, `secondary`, `tertiary`, `link-primary`, `link-secondary`, `destructive` · `medium`, `large`, `extra-large`, `2-extra-large` | Defaults `type="button"`, enforces `aria-label` via discriminated union when `iconOnly` is enabled, hides decorative icons with `aria-hidden="true"`, and supports `:focus-visible` rings. | [View Button](https://hana-frontend-lab.vercel.app/?path=/story/primitives-button--interactive)   |
 | **Drawer**    | `left`, `right` slide-out (`isOpen`, `onClose`, `header`, `footer`)                                                                     | Built on native `<dialog>` (`.showModal()`) for automatic `Escape` closing, focus trapping, focus return to opener, and backdrop click dismissal.                                          | [View Drawer](https://hana-frontend-lab.vercel.app/?path=/story/primitives-drawer--interactive)   |
 | **Navbar**    | `transparent`, `surface`, `secondary`, `primary`                                                                                        | Composes `Button`, `Drawer`, and `useBreakpoint` with semantic `<nav aria-label="Main navigation">`, `aria-current="page"`, and flexible `logo` / `actions` composition slots.             | [View Navbar](https://hana-frontend-lab.vercel.app/?path=/docs/layout-navbar--docs)               |
-| **TextInput** | `normal`, `filled`, `focused`, `disabled`, `error` · leftIcon, rightIcon                                                                | Associates <label htmlFor={name}>, sets aria-invalid and aria-describedby for hints/errors, and supports --radius-input theming.                                                           | [View TextInput](https://hana-frontend-lab.vercel.app/?path=/story/forms--textinput--interactive) |
+| **TextInput** | `normal`, `filled`, `focused`, `disabled`, `error` · `leftIcon`, `rightIcon`                                                            | Associates `<label htmlFor={name}>`, sets `aria-invalid` and `aria-describedby` for hints/errors, and supports `--radius-input` theming.                                                   | [View TextInput](https://hana-frontend-lab.vercel.app/?path=/story/forms--textinput--interactive) |
 
 ---
 
