@@ -65,12 +65,12 @@ export function TextInput({
           aria-invalid={hasError || undefined}
           aria-describedby={describedBy}
           className={cn(
-            "w-full rounded-sm border border-neutral-200 bg-neutral-50 py-2.5 text-sm leading-5 text-neutral-900 placeholder:text-neutral-500 transition-colors outline-none",
+            "w-full rounded-input border border-neutral-200 bg-neutral-50 py-2.5 text-sm leading-5 text-neutral-900 placeholder:text-neutral-500 transition-colors outline-none",
             leftIcon ? "pl-10" : "pl-3.5",
             rightIcon ? "pr-10" : "pr-3.5",
             hasError
-              ? "focus:border-error-600 focus:ring-4 focus:ring-error-500/20"
-              : "focus:border-primary-700 focus:ring-4 focus:ring-primary-500/20",
+              ? "focus:border-error-600 focus:ring-2 focus:ring-error-500/20"
+              : "focus:border-primary-700 focus:ring-2 focus:ring-primary-500/20",
             "disabled:cursor-not-allowed disabled:border-neutral-100 disabled:bg-neutral-100 disabled:text-neutral-400 disabled:placeholder:text-neutral-400",
           )}
           {...props}
